@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{"redirects":[{"source":"/:path*","has":[{"type":"host","value":"lambiga-career-launch.vercel.app"}],"destination":"https://www.lambiga.com/:path*","permanent":true}],"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}

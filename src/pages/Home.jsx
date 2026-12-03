@@ -58,6 +58,7 @@ export default function Home() {
     <ImpactStats/>
     <Programmes/>
     <LearningStory/>
+    <section className="soft"><span className="story-kicker">West Tambaram · Chennai</span><h2>IT training institute in Tambaram</h2><p>Lambiga Technologies welcomes learners from across Tambaram to practical IT courses in desktop support, networking, Windows Server, Linux, cloud and security, with guided labs and career preparation.</p><Link className="btn" to="/contact">VISIT OR CONTACT LAMBIGA</Link></section>
     <section className="soft"><span className="story-kicker">Choose a career pathway</span><h2>Popular career courses</h2><Cards/></section>
     <section className="home-why"><div><span className="story-kicker">About Lambiga</span><h2>From learning to earning.</h2><p>Practical IT infrastructure training in West Tambaram, Chennai. Learn concepts, practise in guided labs, troubleshoot scenarios and prepare for your next career step.</p><Link className="btn" to="/about">GET TO KNOW US</Link></div><div><h3>Learn through practice</h3><Checklist items={['Hands-on lab activities', 'Structured learning pathways', 'Troubleshooting practice', 'Interview and resume guidance', 'Classroom, online or hybrid options']}/></div></section>
     <Journey/>

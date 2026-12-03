@@ -19,6 +19,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
     const pageTitle = {
       about: 'About',
       careers: 'Careers',
@@ -28,10 +29,39 @@ export default function App() {
       placements: 'Placements',
       clients: 'Clients',
       contact: 'Contact'
-    }[pathname.split('/')[1]];
-    const course = courses.find(item => pathname.endsWith('/' + item.slug));
-    const module = moduleData.find(item => pathname.endsWith('/' + item.slug));
-    document.title = `${course?.name || module?.name || pageTitle || 'IT Training in West Tambaram'} | Lambiga Technologies`;
+    }[normalizedPath.split('/')[1]];
+    const course = courses.find(item => normalizedPath.endsWith('/' + item.slug));
+    const module = moduleData.find(item => normalizedPath.endsWith('/' + item.slug));
+    const pageDescriptions = {
+      '/': 'Lambiga Technologies is an IT training institute in Tambaram, Chennai. Learn IT support, networking, Windows Server, Linux, cloud and security through practical courses.',
+      '/about': 'Learn about Lambiga Technologies, a Chennai-based practical IT training provider focused on hands-on infrastructure skills and career development.',
+      '/careers': 'Explore career opportunities with Lambiga Resource Management Pvt. Ltd. in practical technical education and IT training.',
+      '/courses': 'Explore practical IT courses at Lambiga Technologies in desktop support, networking, Windows Server, Linux, cloud and IT security.',
+      '/modules': 'Browse short-term IT training modules at Lambiga Technologies in hardware, networking, servers, cloud, security and service desk support.',
+      '/services': 'Discover IT infrastructure and technical services from Lambiga Technologies in Chennai.',
+      '/placements': 'Learn about career preparation and placement support at Lambiga Technologies in West Tambaram, Chennai.',
+      '/clients': 'Meet organizations connected with Lambiga Technologies and its practical IT education services.',
+      '/contact': 'Contact Lambiga Technologies in West Tambaram, Chennai for IT course information, schedules and enquiries.'
+    };
+    const title = course?.name || module?.name || (normalizedPath === '/' ? 'IT Training Institute in Tambaram, Chennai' : pageTitle || 'Page not found');
+    const description = course
+      ? `Study ${course.name} in West Tambaram, Chennai. ${course.plain}`
+      : module
+        ? `${module.name} training in West Tambaram, Chennai. ${module.summary}`
+        : pageDescriptions[normalizedPath] || 'Explore practical IT training and technical courses from Lambiga Technologies in Chennai.';
+    const metaDescription = description.length > 160 ? `${description.slice(0, 157).trimEnd()}...` : description;
+    const canonicalUrl = `https://www.lambiga.com${normalizedPath === '/' ? '/' : normalizedPath}`;
+    const isNotFound = normalizedPath !== '/' && !pageTitle && !course && !module;
+
+    document.title = `${title} | Lambiga Technologies`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metaDescription);
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', isNotFound ? 'noindex,follow' : 'index,follow');
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', metaDescription);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metaDescription);
   }, [pathname]);
 
   useEffect(() => {
