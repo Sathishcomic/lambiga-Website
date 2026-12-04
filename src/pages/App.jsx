@@ -33,7 +33,7 @@ export default function App() {
     const course = courses.find(item => normalizedPath.endsWith('/' + item.slug));
     const module = moduleData.find(item => normalizedPath.endsWith('/' + item.slug));
     const pageDescriptions = {
-      '/': 'Lambiga Technologies is an IT training institute in Tambaram, Chennai. Learn IT support, networking, Windows Server, Linux, cloud and security through practical courses.',
+      '/': 'Lambiga Technologies (Lambiga Resource Management Pvt. Ltd.) offers practical IT training in Tambaram, Chennai, including support, networking, Linux, cloud and security.',
       '/about': 'Learn about Lambiga Technologies, a Chennai-based practical IT training provider focused on hands-on infrastructure skills and career development.',
       '/careers': 'Explore career opportunities with Lambiga Resource Management Pvt. Ltd. in practical technical education and IT training.',
       '/courses': 'Explore practical IT courses at Lambiga Technologies in desktop support, networking, Windows Server, Linux, cloud and IT security.',
